@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>emkey:konsole</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xLy9FTiIgImh0dHA6Ly93d3cudzMub3JnL0dyYXBoaWNzL1NWRy8xLjEvRFREL3N2ZzExLmR0ZCI+Cjxzdmcgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDQ4NzEgNDg2MSIgdmVyc2lvbj0iMS4xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4bWw6c3BhY2U9InByZXNlcnZlIiB4bWxuczpzZXJpZj0iaHR0cDovL3d3dy5zZXJpZi5jb20vIiBzdHlsZT0iZmlsbC1ydWxlOmV2ZW5vZGQ7Y2xpcC1ydWxlOmV2ZW5vZGQ7c3Ryb2tlLWxpbmVqb2luOnJvdW5kO3N0cm9rZS1taXRlcmxpbWl0OjI7Ij4KICAgIDxnIHRyYW5zZm9ybT0ibWF0cml4KDIuOTAxNDIzLDAsMCwyLjkwMTQyMywtODcwNy4zNDg1NTIsLTI0Ny41Mzg4ODcpIj4KICAgICAgICA8Y2lyY2xlIGN4PSIzMjA0Ljg3NCIgY3k9IjE1NTkuODk3IiByPSIxOTQuMDQiIHN0eWxlPSJmaWxsOnJnYigyMDksNTQsMTQ5KTsiLz4KICAgIDwvZz4KICAgIDxnIHRyYW5zZm9ybT0ibWF0cml4KDIuOTAxNDIzLDAsMCwyLjkwMTQyMywtODcwNy4zNDg1NTIsLTE0NzYuNTIwMjgpIj4KICAgICAgICA8Y2lyY2xlIGN4PSIzMjA0Ljg3NCIgY3k9IjE1NTkuODk3IiByPSIxOTQuMDQiIHN0eWxlPSJmaWxsOnJnYigyMDksNTQsMTQ5KTsiLz4KICAgIDwvZz4KICAgIDxnIHRyYW5zZm9ybT0ibWF0cml4KDIuOTAxNDIzLDAsMCwyLjkwMTQyMywtNzQ3OC4zNjcxNTksLTI0Ny41Mzg4ODcpIj4KICAgICAgICA8Y2lyY2xlIGN4PSIzMjA0Ljg3NCIgY3k9IjE1NTkuODk3IiByPSIxOTQuMDQiIHN0eWxlPSJmaWxsOnJnYigyMDksNTQsMTQ5KTsiLz4KICAgIDwvZz4KICAgIDxnIHRyYW5zZm9ybT0ibWF0cml4KDIuOTAxNDIzLDAsMCwyLjkwMTQyMywtNzQ3OC4zNjcxNTksLTE0NzYuNTIwMjgpIj4KICAgICAgICA8Y2lyY2xlIGN4PSIzMjA0Ljg3NCIgY3k9IjE1NTkuODk3IiByPSIxOTQuMDQiIHN0eWxlPSJmaWxsOnJnYigyNSwyMDIsMTM0KTsiLz4KICAgIDwvZz4KICAgIDxnIHRyYW5zZm9ybT0ibWF0cml4KDIuOTAxNDIzLDAsMCwyLjkwMTQyMywtNzQ3OC4zNjcxNTksLTI3MDUuNTAxNjczKSI+CiAgICAgICAgPGNpcmNsZSBjeD0iMzIwNC44NzQiIGN5PSIxNTU5Ljg5NyIgcj0iMTk0LjA0IiBzdHlsZT0iZmlsbDpyZ2IoMjUsMjAyLDEzNCk7Ii8+CiAgICA8L2c+CiAgICA8ZyB0cmFuc2Zvcm09Im1hdHJpeCgyLjkwMTQyMywwLDAsMi45MDE0MjMsLTYyNDkuMzg1NzY2LC0yNDcuNTM4ODg3KSI+CiAgICAgICAgPGNpcmNsZSBjeD0iMzIwNC44NzQiIGN5PSIxNTU5Ljg5NyIgcj0iMTk0LjA0IiBzdHlsZT0iZmlsbDpyZ2IoMjA5LDU0LDE0OSk7Ii8+CiAgICA8L2c+CiAgICA8ZyB0cmFuc2Zvcm09Im1hdHJpeCgyLjkwMTQyMywwLDAsMi45MDE0MjMsLTYyNDkuMzg1NzY2LC0xNDc2LjUyMDI4KSI+CiAgICAgICAgPGNpcmNsZSBjeD0iMzIwNC44NzQiIGN5PSIxNTU5Ljg5NyIgcj0iMTk0LjA0IiBzdHlsZT0iZmlsbDpyZ2IoMjA5LDU0LDE0OSk7Ii8+CiAgICA8L2c+CiAgICA8ZyB0cmFuc2Zvcm09Im1hdHJpeCgyLjkwMTQyMywwLDAsMi45MDE0MjMsLTYyNDkuMzg1NzY2LC0yNzA1LjUwMTY3MykiPgogICAgICAgIDxjaXJjbGUgY3g9IjMyMDQuODc0IiBjeT0iMTU1OS44OTciIHI9IjE5NC4wNCIgc3R5bGU9ImZpbGw6cmdiKDI1LDIwMiwxMzQpOyIvPgogICAgPC9nPgogICAgPGcgdHJhbnNmb3JtPSJtYXRyaXgoMi45MDE0MjMsMCwwLDIuOTAxNDIzLC01MDIwLjQwNDM3MywtMjQ3LjUzODg4NykiPgogICAgICAgIDxjaXJjbGUgY3g9IjMyMDQuODc0IiBjeT0iMTU1OS44OTciIHI9IjE5NC4wNCIgc3R5bGU9ImZpbGw6cmdiKDIwOSw1NCwxNDkpOyIvPgogICAgPC9nPgogICAgPGcgdHJhbnNmb3JtPSJtYXRyaXgoMi45MDE0MjMsMCwwLDIuOTAxNDIzLC01MDIwLjQwNDM3MywtMjcwNS41MDE2NzMpIj4KICAgICAgICA8Y2lyY2xlIGN4PSIzMjA0Ljg3NCIgY3k9IjE1NTkuODk3IiByPSIxOTQuMDQiIHN0eWxlPSJmaWxsOnJnYigyMDksNTQsMTQ5KTsiLz4KICAgIDwvZz4KICAgIDxnIHRyYW5zZm9ybT0ibWF0cml4KDIuOTAxNDIzLDAsMCwyLjkwMTQyMywtNjI0OS4zODU3NjYsLTM5MzMuODQyNDk4KSI+CiAgICAgICAgPGNpcmNsZSBjeD0iMzIwNC44NzQiIGN5PSIxNTU5Ljg5NyIgcj0iMTk0LjA0IiBzdHlsZT0iZmlsbDpyZ2IoMjUsMjAyLDEzNCk7Ii8+CiAgICA8L2c+Cjwvc3ZnPgo=">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#111009;--surface:#1A1814;--surface2:#242118;--surface3:#2E2B24;
+  --text:#F0EDE7;--text2:#9E9B96;--text3:#6B6760;
+  --border:rgba(240,237,231,0.08);--border2:rgba(240,237,231,0.16);
+  --pink:#D13695;--green:#19CA86;--red:#C92A2A;
+  --font-display:'Barlow Condensed',sans-serif;
+  --font-body:'Barlow',sans-serif;
+  --radius:16px;--radius-sm:10px;
+  --shadow-md:0 4px 16px rgba(0,0,0,0.3);
+}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+
+/* ── LOGIN ── */
+#login-screen{position:fixed;inset:0;background:#0b080a;z-index:9999;display:flex;align-items:center;justify-content:center;padding:1rem;overflow:hidden;}
+#login-canvas{position:absolute;inset:0;width:100%;height:100%;}
+.login-box{position:relative;z-index:2;background:rgba(30,24,28,0.82);border:1px solid rgba(255,255,255,0.12);border-radius:24px;padding:2.5rem 2rem;width:100%;max-width:400px;box-shadow:0 8px 48px rgba(0,0,0,0.5);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);}
+.login-title{font-family:var(--font-display);font-size:24px;font-weight:700;text-transform:uppercase;letter-spacing:0.02em;margin-bottom:6px;color:rgba(255,255,255,0.85);}
+.login-sub{font-size:13px;color:rgba(255,255,255,0.55);margin-bottom:1.5rem;line-height:1.6;}
+.login-field{margin-bottom:14px;}
+.login-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:rgba(255,255,255,0.55);display:block;margin-bottom:5px;}
+.login-input{width:100%;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.2);border-radius:10px;padding:10px 14px;font-size:14px;color:#fff;font-family:var(--font-body);outline:none;transition:border-color .15s;}
+.login-input::placeholder{color:rgba(255,255,255,0.3);}
+.login-input:focus{border-color:rgba(209,54,149,0.7);}
+.login-btn{width:100%;padding:12px;background:linear-gradient(135deg,#D13695,#19CA86);color:#fff;border:none;border-radius:10px;font-family:var(--font-body);font-size:14px;font-weight:700;letter-spacing:0.03em;cursor:pointer;transition:opacity .15s;margin-top:6px;}
+.login-btn:hover{opacity:.9;}
+.login-btn:disabled{opacity:.4;cursor:not-allowed;}
+.login-error{font-size:12px;color:#ff6b6b;margin-top:8px;min-height:16px;}
+
+/* ── MAIN APP ── */
+#app{display:none;min-height:100vh;flex-direction:column;}
+
+/* Header */
+.header{background:var(--surface);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:100;}
+.logo-mark{display:flex;align-items:center;gap:8px;}
+
+/* User row */
+.user-row{display:flex;align-items:center;gap:12px;}
+.user-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#D13695,#19CA86);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;cursor:pointer;position:relative;}
+.user-tooltip{display:none;position:absolute;top:40px;right:0;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 16px;min-width:220px;box-shadow:var(--shadow-md);z-index:200;white-space:nowrap;}
+
+.user-email{font-size:12px;color:var(--text2);margin-bottom:10px;}
+.logout-btn{background:none;border:none;font-size:12px;color:var(--red);cursor:pointer;font-weight:600;font-family:var(--font-body);padding:0;}
+
+/* Console main */
+.console-main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3rem 1.5rem;}
+.console-greeting{font-family:var(--font-display);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:var(--text3);margin-bottom:8px;}
+.console-title{font-family:var(--font-display);font-size:42px;font-weight:700;color:var(--text);letter-spacing:0.02em;margin-bottom:4px;line-height:1;}
+.console-title span{color:var(--pink);}
+.console-sub{font-size:14px;color:var(--text3);margin-bottom:3rem;}
+
+/* Tool grid */
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;width:100%;max-width:820px;}
+.tool-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:1.75rem 1.5rem;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;text-decoration:none;display:block;}
+.tool-card::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .2s;}
+.tool-card.allowed{border-color:var(--border2);}
+.tool-card.allowed:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,0.3);}
+.tool-card.allowed.pension::before{background:linear-gradient(135deg,rgba(209,54,149,0.06),rgba(25,202,134,0.04));}
+.tool-card.allowed.strategie::before{background:linear-gradient(135deg,rgba(25,202,134,0.06),rgba(209,54,149,0.04));}
+.tool-card.allowed.wealth::before{background:linear-gradient(135deg,rgba(103,65,217,0.06),rgba(209,54,149,0.04));}
+.tool-card.allowed:hover::before{opacity:1;}
+.tool-card.locked{opacity:0.4;cursor:not-allowed;}
+.tool-card-icon{width:100%;height:48px;display:flex;align-items:center;margin-bottom:1rem;}
+.tool-card.pension .tool-card-icon{background:linear-gradient(135deg,rgba(209,54,149,0.15),rgba(25,202,134,0.1));}
+.tool-card.strategie .tool-card-icon{background:linear-gradient(135deg,rgba(25,202,134,0.15),rgba(209,54,149,0.1));}
+.tool-card.wealth .tool-card-icon{background:linear-gradient(135deg,rgba(103,65,217,0.15),rgba(209,54,149,0.1));}
+.tool-card-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text3);margin-bottom:4px;}
+.tool-card-name{font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--text);letter-spacing:0.02em;margin-bottom:6px;}
+.tool-card-name .accent-pink{color:var(--pink);}
+.tool-card-name .accent-green{color:var(--green);}
+.tool-card-name .accent-purple{color:#6741D9;}
+.tool-card-desc{font-size:12px;color:var(--text3);line-height:1.6;}
+.tool-card-arrow{position:absolute;top:1.5rem;right:1.5rem;color:var(--text3);transition:transform .2s,color .2s;}
+.tool-card.allowed:hover .tool-card-arrow{transform:translateX(3px);color:var(--text2);}
+.tool-card-lock{position:absolute;top:1.5rem;right:1.5rem;color:var(--text3);}
+
+/* Loading state */
+.loading-dots{display:flex;gap:6px;margin-top:2rem;}
+.loading-dots span{width:6px;height:6px;border-radius:50%;background:var(--pink);animation:pulse-dot 1.2s ease-in-out infinite;}
+.loading-dots span:nth-child(2){background:var(--green);animation-delay:.2s;}
+.loading-dots span:nth-child(3){animation-delay:.4s;}
+@keyframes pulse-dot{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:scale(1)}}
+</style>
+</head>
+<body>
+
+<!-- ══ LOGIN SCREEN ══ -->
+<div id="login-screen">
+  <canvas id="login-canvas"></canvas>
+  <div class="login-box">
+    <div style="margin-bottom:2rem;display:flex;justify-content:center;">
+      <svg width="256" height="67" viewBox="0 0 31890 8353" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+        <g transform="matrix(2.901423,0,0,2.901423,46.651448,1163.461113)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(209,54,149);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,46.651448,-65.52028)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(209,54,149);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,1275.632841,1163.461113)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(209,54,149);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,1275.632841,-65.52028)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(25,202,134);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,1275.632841,-1294.501673)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(25,202,134);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,2504.614234,1163.461113)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(209,54,149);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,2504.614234,-65.52028)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(209,54,149);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,2504.614234,-1294.501673)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(25,202,134);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,3733.595627,1163.461113)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(209,54,149);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,3733.595627,-1294.501673)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(209,54,149);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,2504.614234,-2522.842498)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(25,202,134);"/></g>
+        <g transform="matrix(2.380952,0,0,2.380952,8077.420491,-780.465661)">
+          <text x="2585.783px" y="2948.157px" style="font-family:'Barlow-SemiBold','Barlow';font-weight:600;font-size:1408.75px;fill:rgb(209,54,149);">em<tspan x="4514.362px 5199.015px 5930.156px" y="2948.157px 2948.157px 2948.157px">key</tspan></text>
+        </g>
+        <g transform="matrix(33.966062,0,0,0.987442,-481790.154694,81.34137)"><rect x="14443.02" y="6586.098" width="400.697" height="325.897" style="fill:rgb(209,54,149);"/></g>
+      </svg>
+    </div>
+
+    <div class="login-title">Anmelden</div>
+    <div class="login-sub">Melde dich mit deiner E-Mail-Adresse an.</div>
+    <div class="login-field">
+      <label class="login-label">E-Mail</label>
+      <input class="login-input" type="email" id="login-email" placeholder="name@beispiel.de" autocomplete="email">
+    </div>
+    <div class="login-field">
+      <label class="login-label">Passwort</label>
+      <input class="login-input" type="password" id="login-password" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <button class="login-btn" id="login-btn" onclick="doLogin()">Anmelden</button>
+    <div class="login-error" id="login-error"></div>
+    <div style="text-align:center;margin-top:20px;">
+      <span style="font-size:11px;color:rgba(255,255,255,0.55);">Noch kein Konto? </span>
+      <button onclick="toggleLoginMode()" style="background:none;border:none;font-size:11px;color:#D13695;cursor:pointer;font-weight:600;font-family:'Barlow',sans-serif;" id="login-toggle-btn">Registrieren</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MAIN APP ══ -->
+<div id="app">
+<canvas id="app-canvas" style="position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;"></canvas>
+  <header class="header" style="position:relative;z-index:10;">
+    <div class="user-row">
+      <div class="user-avatar" id="user-avatar" onclick="toggleUserTooltip(event)">?</div>
+      <div class="user-tooltip" id="user-tooltip-popup" style="display:none;position:absolute;top:54px;right:1.5rem;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 16px;min-width:220px;box-shadow:0 8px 24px rgba(0,0,0,0.4);z-index:300;white-space:nowrap;">
+        <div style="font-size:12px;color:var(--text2);margin-bottom:10px;" id="user-email-display">–</div>
+        <button class="logout-btn" onclick="doLogout()">Abmelden</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="console-main" style="position:relative;z-index:10;">
+    <div class="console-greeting" style="font-size:18px;margin-bottom:16px;">Willkommen zurück</div>
+    <div style="margin-bottom:8px;"><svg width="180" height="47" viewBox="0 0 31890 8353" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+        <g transform="matrix(2.901423,0,0,2.901423,46.651448,1163.461113)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(209,54,149);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,46.651448,-65.52028)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(209,54,149);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,1275.632841,1163.461113)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(209,54,149);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,1275.632841,-65.52028)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(25,202,134);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,1275.632841,-1294.501673)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(25,202,134);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,2504.614234,1163.461113)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(209,54,149);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,2504.614234,-65.52028)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(209,54,149);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,2504.614234,-1294.501673)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(25,202,134);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,3733.595627,1163.461113)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(209,54,149);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,3733.595627,-1294.501673)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(209,54,149);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,2504.614234,-2522.842498)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(25,202,134);"/></g>
+        <g transform="matrix(2.380952,0,0,2.380952,8077.420491,-780.465661)">
+          <text x="2585.783px" y="2948.157px" style="font-family:'Barlow-SemiBold','Barlow';font-weight:600;font-size:1408.75px;fill:rgb(209,54,149);">em<tspan x="4514.362px 5199.015px 5930.156px" y="2948.157px 2948.157px 2948.157px">key</tspan></text>
+        </g>
+        <g transform="matrix(33.966062,0,0,0.987442,-481790.154694,81.34137)"><rect x="14443.02" y="6586.098" width="400.697" height="325.897" style="fill:rgb(209,54,149);"/></g>
+      </svg></div>
+    <div class="console-sub">Wähle ein Tool um zu starten</div>
+
+    <div id="tool-grid" class="tool-grid">
+      <!-- Cards rendered by JS after permission check -->
+      <div style="grid-column:1/-1;display:flex;justify-content:center;">
+        <div class="loading-dots"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════
+// CONFIG – Supabase + Tool URLs
+// Ersetze die Tool-URLs mit deinen echten Netlify-Adressen
+// ══════════════════════════════════════════════════════
+const SUPABASE_URL = 'https://wbjeigfkjtqyfofigjtd.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndiamVpZ2ZranRxeWZvZmlnanRkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM3NzA0OTMsImV4cCI6MjA4OTM0NjQ5M30.Qrh2kdMgp8UktD5XaObCzlPDZGLkRIzPSNHPmy6Fwn4';
+
+const TOOLS = [
+  {
+    id: 'pension',
+    name: 'pension',
+    label: 'Altersvorsorge',
+    desc: 'Rentensimulation, ETF-Planung, gesetzliche Rente & betriebliche Altersvorsorge.',
+    icon: `<svg width="160" height="42" viewBox="0 0 31890 8353" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+        <g transform="matrix(2.901423,0,0,2.901423,-6558.330547,1163.461113)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(209,54,149);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,-6558.330547,-65.52028)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(209,54,149);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,-5329.349154,1163.461113)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(209,54,149);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,-5329.349154,-65.52028)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(25,202,134);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,-5329.349154,-1294.501673)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(25,202,134);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,-4100.367761,1163.461113)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(209,54,149);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,-4100.367761,-65.52028)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(209,54,149);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,-4100.367761,-1294.501673)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(25,202,134);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,-2871.386368,1163.461113)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(209,54,149);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,-2871.386368,-1294.501673)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(209,54,149);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,-4100.367761,-2522.842498)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(25,202,134);"/></g>
+        <g transform="matrix(2.380952,0,0,2.380952,1472.438496,-780.465661)">
+          <text x="2585.783px" y="2948.157px" style="font-family:'Barlow-SemiBold','Barlow';font-weight:600;font-size:1408.75px;fill:rgb(209,54,149);">em<tspan x="4514.362px 5199.015px 5930.156px 6595.086px" y="2948.157px 2948.157px 2948.157px 2948.157px">key:</tspan></text>
+          <text x="7095.192px" y="2948.157px" style="font-family:'Barlow-ExtraLight','Barlow';font-weight:275;font-size:1408.75px;fill:rgb(25,202,134);">p<tspan x="7850.282px" y="2948.157px">e</tspan>nsion</text>
+        </g>
+        <g transform="matrix(33.966062,0,0,0.987442,-488395.136689,81.34137)"><rect x="14443.02" y="6586.098" width="400.697" height="325.897" style="fill:rgb(209,54,149);"/></g>
+      </svg>`,
+    url: 'https://emkey-pension.netlify.app',
+    accentClass: 'accent-green',
+    cardClass: 'pension'
+  },
+  {
+    id: 'strategie',
+    name: 'strategie',
+    label: 'Finanzstrategie',
+    desc: 'Strategische Finanzplanung, Budgetierung und Zieldefinition.',
+    icon: `<svg width="160" height="42" viewBox="0 0 31890 8353" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+        <g transform="matrix(2.901423,0,0,2.901423,-7498.330547,1163.461113)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(209,54,149);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,-7498.330547,-65.52028)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(209,54,149);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,-6269.349154,1163.461113)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(209,54,149);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,-6269.349154,-65.52028)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(25,202,134);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,-6269.349154,-1294.501673)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(25,202,134);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,-5040.367761,1163.461113)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(209,54,149);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,-5040.367761,-65.52028)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(209,54,149);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,-5040.367761,-1294.501673)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(25,202,134);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,-3811.386368,1163.461113)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(209,54,149);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,-3811.386368,-1294.501673)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(209,54,149);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,-5040.367761,-2522.842498)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(25,202,134);"/></g>
+        <g transform="matrix(2.380952,0,0,2.380952,532.438496,-780.465661)">
+          <text x="2585.783px" y="2948.157px" style="font-family:'Barlow-SemiBold','Barlow';font-weight:600;font-size:1408.75px;fill:rgb(209,54,149);">em<tspan x="4514.362px 5199.015px 5930.156px 6595.086px" y="2948.157px 2948.157px 2948.157px 2948.157px">key:</tspan></text>
+          <text x="7095.192px" y="2948.157px" style="font-family:'Barlow-ExtraLight','Barlow';font-weight:275;font-size:1408.75px;fill:rgb(25,202,134);">str<tspan x="8764.561px 9468.936px 9945.093px" y="2948.157px 2948.157px 2948.157px">ate</tspan>gie</text>
+        </g>
+        <g transform="matrix(33.966062,0,0,0.987442,-489335.136689,81.34137)"><rect x="14443.02" y="6586.098" width="400.697" height="325.897" style="fill:rgb(209,54,149);"/></g>
+      </svg>`,
+    url: 'https://emkey-strategie.netlify.app',
+    accentClass: 'accent-pink',
+    cardClass: 'strategie'
+  },
+  {
+    id: 'wealth',
+    name: 'wealth',
+    label: 'Vermögensaufbau',
+    desc: 'Portfolio-Analyse, Vermögensstruktur und langfristiger Aufbau.',
+    icon: `<svg width="160" height="42" viewBox="0 0 31890 8353" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+        <g transform="matrix(2.901423,0,0,2.901423,-5492.721341,1163.461113)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(209,54,149);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,-5492.721341,-65.52028)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(209,54,149);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,-4263.739948,1163.461113)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(209,54,149);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,-4263.739948,-65.52028)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(25,202,134);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,-4263.739948,-1294.501673)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(25,202,134);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,-3034.758555,1163.461113)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(209,54,149);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,-3034.758555,-65.52028)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(209,54,149);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,-3034.758555,-1294.501673)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(25,202,134);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,-1805.777162,1163.461113)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(209,54,149);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,-1805.777162,-1294.501673)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(209,54,149);"/></g>
+        <g transform="matrix(2.901423,0,0,2.901423,-3034.758555,-2522.842498)"><circle cx="3204.874" cy="1559.897" r="194.04" style="fill:rgb(25,202,134);"/></g>
+        <g transform="matrix(2.380952,0,0,2.380952,2538.047702,-780.465661)">
+          <text x="2585.783px" y="2948.157px" style="font-family:'Barlow-SemiBold','Barlow';font-weight:600;font-size:1408.75px;fill:rgb(209,54,149);">em<tspan x="4514.362px 5199.015px 5930.156px 6595.086px" y="2948.157px 2948.157px 2948.157px 2948.157px">key:</tspan></text>
+          <text x="7095.192px" y="2948.157px" style="font-family:'Barlow-ExtraLight','Barlow';font-weight:275;font-size:1408.75px;fill:rgb(25,202,134);">w<tspan x="8055.96px 8794.145px" y="2948.157px 2948.157px">ea</tspan>lth</text>
+        </g>
+        <g transform="matrix(33.966062,0,0,0.987442,-487329.527482,81.34137)"><rect x="14443.02" y="6586.098" width="400.697" height="325.897" style="fill:rgb(209,54,149);"/></g>
+      </svg>`,
+    url: 'https://emkey-wealth.netlify.app',
+    accentClass: 'accent-purple',
+    cardClass: 'wealth'
+  }
+];
+
+// ── User tooltip toggle ──
+function toggleUserTooltip(e) {
+  e.stopPropagation();
+  const t = document.getElementById('user-tooltip-popup');
+  t.style.display = t.style.display === 'none' ? 'block' : 'none';
+}
+document.addEventListener('click', function(e) {
+  const t = document.getElementById('user-tooltip-popup');
+  const a = document.getElementById('user-avatar');
+  if (t && a && !a.contains(e.target)) t.style.display = 'none';
+});
+
+// ── App background tunnel (same as login) ──
+function startAppTunnel() {
+  const canvas = document.getElementById('app-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let W, H, progress=0, absSlot=0, lastFloor=0;
+  const LAYERS=18, SPEED=0.00225, ASPECT=1.55;
+  function resize(){ W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight; }
+  function drawRect(cx,cy,hw,hh,color,alpha,lw){
+    ctx.beginPath(); ctx.rect(cx-hw,cy-hh,hw*2,hh*2);
+    ctx.strokeStyle=`rgba(${color.r},${color.g},${color.b},${alpha})`; ctx.lineWidth=lw; ctx.stroke();
+  }
+  function draw(){
+    progress+=SPEED;
+    const cf=Math.floor(progress);
+    if(cf!==lastFloor){ absSlot+=(cf-lastFloor); lastFloor=cf; }
+    ctx.clearRect(0,0,W,H); ctx.fillStyle='#0b080a'; ctx.fillRect(0,0,W,H);
+    const cx=W*.5,cy=H*.5,baseW=Math.min(W,H)*.38*ASPECT,baseH=Math.min(W,H)*.38,frac0=progress%1;
+    for(let i=0;i<LAYERS;i++){
+      const rawFrac=(i+frac0)/LAYERS, frac=Math.pow(rawFrac,1.8);
+      const hw=baseW*frac, hh=baseH*frac;
+      const isPink=((absSlot+i)%2===0);
+      const color=isPink?{r:209,g:54,b:149}:{r:25,g:202,b:134};
+      const nearFade=(i===LAYERS-1)?(1-frac0):1;
+      drawRect(cx,cy,hw,hh,color,(frac*.72+.05)*nearFade,Math.max(.4,frac*1.8));
+      if(i%3===0&&frac>.05){
+        const pf=Math.pow(Math.max(0,(i-1+frac0)/LAYERS),1.8);
+        ctx.strokeStyle=`rgba(${color.r},${color.g},${color.b},${(frac*.72+.05)*nearFade*.3})`; ctx.lineWidth=Math.max(.4,frac*1.8)*.5;
+        [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([sx,sy])=>{ ctx.beginPath(); ctx.moveTo(cx+sx*hw,cy+sy*hh); ctx.lineTo(cx+sx*baseW*pf,cy+sy*baseH*pf); ctx.stroke(); });
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  resize(); window.addEventListener('resize',resize); draw();
+}
+
+// ══════════════════════════════════════════════════════
+// SUPABASE + AUTH
+// ══════════════════════════════════════════════════════
+let sbClient = null;
+let currentUser = null;
+let isRegisterMode = false;
+
+function initSupabase() {
+  sbClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+}
+
+function toggleLoginMode() {
+  isRegisterMode = !isRegisterMode;
+  document.getElementById('login-btn').textContent       = isRegisterMode ? 'Registrieren' : 'Anmelden';
+  document.getElementById('login-toggle-btn').textContent = isRegisterMode ? 'Anmelden'     : 'Registrieren';
+  document.getElementById('login-error').textContent = '';
+}
+
+async function doLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  const pw    = document.getElementById('login-password').value;
+  const btn   = document.getElementById('login-btn');
+  const err   = document.getElementById('login-error');
+  if (!email || !pw) { err.textContent = 'Bitte E-Mail und Passwort eingeben.'; return; }
+  btn.disabled = true; btn.textContent = '…';
+  try {
+    let result;
+    if (isRegisterMode) {
+      result = await sbClient.auth.signUp({ email, password: pw });
+    } else {
+      result = await sbClient.auth.signInWithPassword({ email, password: pw });
+    }
+    if (result.error) { err.textContent = result.error.message; return; }
+    const user = result.data.user || result.data.session?.user;
+    if (user) await onLoginSuccess(user);
+    else err.textContent = 'Anmeldung fehlgeschlagen.';
+  } catch(e) {
+    err.textContent = e.message;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = isRegisterMode ? 'Registrieren' : 'Anmelden';
+  }
+}
+
+async function doLogout() {
+  if (sbClient) await sbClient.auth.signOut();
+  currentUser = null;
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('login-screen').style.display = 'flex';
+}
+
+async function onLoginSuccess(user) {
+  currentUser = user;
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('app').style.display = 'flex';
+
+  startAppTunnel();
+  // Avatar
+  const initial = user.email ? user.email[0].toUpperCase() : '?';
+  document.getElementById('user-avatar').childNodes[0].textContent = initial;
+  document.getElementById('user-email-display').textContent = user.email;
+
+  // Load permissions & render tool cards
+  await renderToolCards(user);
+}
+
+// ══════════════════════════════════════════════════════
+// PERMISSIONS + TOOL CARDS
+// ══════════════════════════════════════════════════════
+async function getPermissions(user) {
+  try {
+    const { data, error } = await sbClient
+      .from('user_permissions')
+      .select('tool')
+      .eq('user_id', user.id);
+    if (error || !data) return [];
+    return data.map(r => r.tool);
+  } catch(e) {
+    // Falls Tabelle noch nicht existiert → alle erlaubt (Fallback für Entwicklung)
+    console.warn('user_permissions Tabelle nicht gefunden – alle Tools erlaubt (Fallback)');
+    return TOOLS.map(t => t.id);
+  }
+}
+
+async function renderToolCards(user) {
+  const grid = document.getElementById('tool-grid');
+  const permissions = await getPermissions(user);
+
+  // Session-Token für URL-Weitergabe holen
+  const { data: sessionData } = await sbClient.auth.getSession();
+  const accessToken = sessionData?.session?.access_token || '';
+  const refreshToken = sessionData?.session?.refresh_token || '';
+
+  grid.innerHTML = '';
+  TOOLS.forEach(tool => {
+    const allowed = permissions.includes(tool.id);
+    // Token als URL-Parameter anhängen für nahtlosen Zugang
+    const targetUrl = allowed
+      ? `${tool.url}#access_token=${encodeURIComponent(accessToken)}&refresh_token=${encodeURIComponent(refreshToken)}&type=magiclink`
+      : '#';
+
+    const card = document.createElement(allowed ? 'a' : 'div');
+    if (allowed) {
+      card.href   = targetUrl;
+      card.target = '_blank';
+      card.rel    = 'noopener noreferrer';
+    }
+    card.className = `tool-card ${tool.cardClass} ${allowed ? 'allowed' : 'locked'}`;
+    card.innerHTML = `
+      <div class="tool-card-icon">${tool.icon}</div>
+      <div class="tool-card-label">${tool.label}</div>
+      <div class="tool-card-name">emkey:<span class="${tool.accentClass}">${tool.name}</span></div>
+      <div class="tool-card-desc">${tool.desc}</div>
+      ${allowed
+        ? `<div class="tool-card-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>`
+        : `<div class="tool-card-lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>`
+      }
+    `;
+    grid.appendChild(card);
+  });
+}
+
+// ══════════════════════════════════════════════════════
+// TUNNEL BACKGROUND (identical to pension tool)
+// ══════════════════════════════════════════════════════
+(function(){
+  const canvas = document.getElementById('login-canvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let W, H;
+  const LAYERS = 18, SPEED = 0.00225, ASPECT = 1.55;
+  let progress = 0, pinkPulse = 0, greenPulse = Math.PI*0.7;
+  let absSlot = 0, lastFloor = 0;
+
+  function resize(){ W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+
+  function drawRect(cx,cy,hw,hh,color,alpha,lw){
+    ctx.beginPath(); ctx.rect(cx-hw,cy-hh,hw*2,hh*2);
+    ctx.strokeStyle=`rgba(${color.r},${color.g},${color.b},${alpha})`;
+    ctx.lineWidth=lw; ctx.stroke();
+  }
+
+  function draw(){
+    progress += SPEED; pinkPulse += 0.0031; greenPulse += 0.0019;
+    const cf = Math.floor(progress);
+    if(cf !== lastFloor){ absSlot += (cf-lastFloor); lastFloor = cf; }
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='#0b080a'; ctx.fillRect(0,0,W,H);
+    const cx=W*0.5, cy=H*0.5;
+    const baseW=Math.min(W,H)*0.38*ASPECT, baseH=Math.min(W,H)*0.38;
+    const frac0=progress%1;
+    for(let i=0;i<LAYERS;i++){
+      const rawFrac=(i+frac0)/LAYERS, frac=Math.pow(rawFrac,1.8);
+      const hw=baseW*frac, hh=baseH*frac;
+      const slot=absSlot+i, isPink=(slot%2===0);
+      const color=isPink?{r:209,g:54,b:149}:{r:25,g:202,b:134};
+      const nearFade=(i===LAYERS-1)?(1-frac0):1;
+      const alpha=(frac*0.72+0.05)*nearFade;
+      const lw=Math.max(0.4,frac*1.8);
+      drawRect(cx,cy,hw,hh,color,alpha,lw);
+      if(i%3===0&&frac>0.05){
+        const prevRaw=Math.max(0,(i-1+frac0)/LAYERS), prevFrac=Math.pow(prevRaw,1.8);
+        const prevHW=baseW*prevFrac, prevHH=baseH*prevFrac;
+        ctx.strokeStyle=`rgba(${color.r},${color.g},${color.b},${alpha*0.3})`;
+        ctx.lineWidth=lw*0.5;
+        [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([sx,sy])=>{
+          ctx.beginPath(); ctx.moveTo(cx+sx*hw,cy+sy*hh); ctx.lineTo(cx+sx*prevHW,cy+sy*prevHH); ctx.stroke();
+        });
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  resize(); window.addEventListener('resize',resize); draw();
+})();
+
+// ══════════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', async () => {
+  initSupabase();
+  const { data } = await sbClient.auth.getSession();
+  if (data.session) {
+    await onLoginSuccess(data.session.user);
+  }
+});
+</script>
+</body>
+</html>
